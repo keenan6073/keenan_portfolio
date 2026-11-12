@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 584" role="img" aria-labelledby="title">
+  <title id="title">Illustrative controls image with a redacted center</title>
+  <defs><pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="1.2" fill="#c3cbd4" fill-opacity=".42"/></pattern><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#293443"/><stop offset="1" stop-color="#131a23"/></linearGradient></defs>
+  <path fill="url(#bg)" d="M0 0h640v584H0z"/><path fill="url(#dots)" d="M0 0h640v584H0z"/>
+  <g fill="none" stroke="#a4afbb" stroke-width="4" opacity=".7"><rect x="129" y="123" width="382" height="328" rx="13"/><path d="M149 156h81v54h-81zM409 156h80v54h-80zM169 210v116h94v72h125v-72h80V210M191 210v97h94v67h81v-67h80v-97M306 142v87h25v-87"/><rect x="277" y="345" width="105" height="71" rx="5"/><circle cx="150" cy="431" r="5"/><circle cx="490" cy="431" r="5"/></g>
+  <path fill="#080a0d" d="m67 206 507 16-4 122-507-16z"/>
+  <text x="319" y="287" fill="#fff" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="49" font-weight="700" letter-spacing="8" transform="rotate(1.8 319 276)">REDACTED</text>
+  <text x="30" y="550" fill="#e5e9ef" font-family="monospace" font-size="15" letter-spacing="2">CONTROLS PACKAGE / ILLUSTRATIVE</text>
+</svg>

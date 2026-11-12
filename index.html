@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Keenan Heinz’s mechanical engineering portfolio: structures, mechanisms, controls, and experimental design.">
+<title>Keenan Heinz — Mechanical Engineering</title>
+<style>
+:root { color-scheme:light; --ink:#111; --muted:#525252; --line:#d4d4d4; --blue:#1463c7; --blue-dark:#104f9f; --gutter:clamp(20px,5.3vw,82px); }
+*,*::before,*::after { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:#fff; color:var(--ink); font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased; }
+a { color:var(--blue); text-underline-offset:.24em; }
+a:hover { color:var(--blue-dark); text-decoration-thickness:2px; }
+a:focus-visible { outline:2px solid #111; outline-offset:5px; }
+img { display:block; width:100%; }
+h1,h2,h3,p,figure { margin:0; }
+.wrap { max-width:1540px; margin-inline:auto; padding-inline:var(--gutter); }
+.skip { position:absolute; top:10px; left:10px; padding:10px; background:white; z-index:3; transform:translateY(-150%); }
+.skip:focus { transform:none; }
+.site-header .bar { display:flex; justify-content:space-between; align-items:center; gap:1rem; border-bottom:1px solid var(--ink); min-height:70px; }
+.wordmark { font-weight:700; letter-spacing:-.035em; text-decoration:none; white-space:nowrap; }
+nav { display:flex; align-items:center; gap:clamp(12px,3vw,36px); font-size:.875rem; }
+nav a { text-decoration:none; }
+nav a:hover { text-decoration:underline; }
+.eyebrow { font-size:.72rem; font-weight:700; letter-spacing:.115em; line-height:1.45; text-transform:uppercase; }
+.hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,31%); align-items:end; gap:clamp(28px,6vw,98px); padding-block:clamp(48px,8vw,112px) clamp(46px,7vw,90px); }
+.hero h1 { max-width:12ch; font-size:clamp(2.65rem,6.2vw,6rem); font-weight:600; letter-spacing:-.075em; line-height:.96; margin:0 0 .32em; }
+.hero .intro { max-width:34ch; font-size:clamp(1.15rem,2.1vw,1.65rem); line-height:1.35; letter-spacing:-.022em; }
+.hero .bio { max-width:54ch; color:var(--muted); margin-top:14px; }
+.actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 22px; margin-top:26px; }
+.button { display:inline-flex; align-items:center; justify-content:space-between; min-height:44px; padding:10px 14px; gap:24px; background:var(--blue); color:#fff; border:1px solid var(--blue); font-size:.875rem; text-decoration:none; }
+.button:hover { background:var(--blue-dark); color:#fff; border-color:var(--blue-dark); }
+.button.secondary { background:#fff; color:var(--blue); }
+.button.secondary:hover { background:#edf5ff; }
+.hero figure img { border:1px solid var(--ink); aspect-ratio:4/4.15; object-fit:cover; object-position:50% 40%; }
+figcaption { display:flex; gap:.65rem; font-size:.82rem; margin-top:.55rem; line-height:1.4; color:var(--muted); }
+figcaption span { font-variant-numeric:tabular-nums; color:var(--ink); }
+.project-group { border-top:1px solid var(--ink); scroll-margin-top:20px; }
+.project-group h2,.contact h2 { font-size:clamp(2.8rem,6vw,5.5rem); font-weight:600; line-height:.94; letter-spacing:-.075em; }
+.project-group h2 { padding-block:clamp(26px,4vw,52px) 16px; }
+.project-group .project:first-of-type { border-top:0; padding-top:16px; }
+.project { border-top:1px solid var(--ink); padding-block:clamp(30px,5.2vw,68px); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.85fr); gap:clamp(24px,5vw,76px); scroll-margin-top:20px; }
+.project h3 { font-size:clamp(2rem,3.6vw,3.7rem); letter-spacing:-.066em; line-height:.98; font-weight:600; margin:12px 0 17px; }
+.project-lead { font-size:1.03rem; line-height:1.5; }
+.details { padding-left:1em; margin:16px 0 0; color:var(--muted); font-size:.9rem; }
+.details li + li { margin-top:8px; }
+.gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-content:start; align-items:start; gap:18px 12px; }
+.gallery a { display:block; border:1px solid var(--ink); background:#fafafa; }
+.gallery img { aspect-ratio:4/3.65; object-fit:contain; }
+.gallery .photo img { object-fit:cover; }
+.gallery figure:nth-child(n+3) img { aspect-ratio:4/2.85; }
+.text-only { grid-template-columns:minmax(0,780px); }
+.text-only .project-lead { max-width:65ch; }
+.text-only .details { max-width:74ch; }
+.contact { border-top:1px solid var(--ink); padding-block:clamp(36px,7vw,88px); display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:end; }
+.contact-links { justify-self:end; display:grid; gap:8px; }
+.site-footer { display:flex; justify-content:flex-end; gap:1rem; border-top:1px solid var(--line); padding:18px 0 30px; color:var(--muted); font-size:.78rem; }
+@media (max-width:800px) {
+  .project { grid-template-columns:1fr; gap:24px; }
+  .project-copy { max-width:65ch; }
+}
+@media (max-width:560px) {
+  .site-header .bar { min-height:60px; }
+  .hero { grid-template-columns:1fr; gap:26px; }
+  .hero h1 { font-size:clamp(2.75rem,10vw,3.8rem); }
+  .hero figure { max-width:280px; }
+  .contact { grid-template-columns:1fr; gap:15px; }
+  .contact-links { justify-self:start; }
+  .gallery { gap:12px 8px; }
+  figcaption { font-size:.75rem; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header wrap">
+  <div class="bar">
+    <a class="wordmark" href="#top">Keenan Heinz</a>
+    <nav aria-label="Main navigation">
+      <a href="#lab-work">Projects</a><a href="resume_081426.pdf" target="_blank" rel="noopener">Resume ↗</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <section class="hero" aria-labelledby="intro-title">
+    <div>
+      <h1 id="intro-title">Mechanical engineering portfolio</h1>
+      <p class="intro">Mechanical engineer with a concentration in mechanics of materials, structures, and design.</p>
+      <p class="bio">Class of 2028, Lead Propulsion Engineer, D1 Oarsman</p>
+      <div class="actions">
+        <a class="button" href="#intern-projects">Explore projects <span aria-hidden="true">↓</span></a>
+        <a class="button secondary" href="resume_081426.pdf" target="_blank" rel="noopener">View resume ↗</a>
+      </div>
+    </div>
+    <figure><img src="images/headshot.jpg" alt="Portrait of Keenan Heinz" fetchpriority="high"></figure>
+  </section>
+  <section class="project-group" id="intern-projects" aria-labelledby="intern-projects-title"><h2 id="intern-projects-title">Intern Projects</h2><article class="project " id="stealth" aria-labelledby="stealth-title">
+      <div class="project-copy">
+        <p class="eyebrow project-meta">Silicon Dreams · June 2026 – August 2026</p>
+        <h3 id="stealth-title">Automated data collection rigs</h3>
+        <p class="project-lead">Owned mechanical, electrical, and software work for a fleet of automated test rigs, from design criteria through documentation for outsourced fabrication.</p>
+        <ul class="details"><li>Documented design criteria, bills of materials, and calculations in multiple 500+ line spreadsheets. Sized fixtures for a 50 kg working load and a 2.0 yield safety factor.</li><li>Built STM32 controls with a precision 24-bit ADC and load-cell signal chain. Wrote SPI-based software to synchronize force, displacement, and time data.</li><li>Designed a non-contact optical extensometer and synchronized the camera with the controller for subpixel deformation measurement.</li></ul>
+      </div>
+      <div class="gallery"><figure class=""><a href="images/redacted-fixture.svg" target="_blank" rel="noopener" aria-label="Open image: Fixture assembly · illustrative placeholder"><img src="images/redacted-fixture.svg" alt="Fixture assembly · illustrative placeholder" loading="lazy" decoding="async"></a><figcaption><span>01</span>Fixture assembly · illustrative placeholder</figcaption></figure><figure class=""><a href="images/redacted-controls.svg" target="_blank" rel="noopener" aria-label="Open image: Controls package · illustrative placeholder"><img src="images/redacted-controls.svg" alt="Controls package · illustrative placeholder" loading="lazy" decoding="async"></a><figcaption><span>02</span>Controls package · illustrative placeholder</figcaption></figure></div>
+    </article><article class="project " id="coil-winder" aria-labelledby="coil-winder-title">
+      <div class="project-copy">
+        <p class="eyebrow project-meta">Silicon Dreams · June 2026 – August 2026</p>
+        <h3 id="coil-winder-title">Coil winding system</h3>
+        <p class="project-lead">Designed custom bobbins and a tensioning mechanism for an ITC-PLC-70 coil winding machine to maintain consistent wire feed across different coil geometries.</p>
+        <ul class="details"><li>Built software to adjust winding parameters from the machine’s HMI and ran test winds to assess production scalability.</li></ul>
+      </div>
+      <div class="gallery"><figure class=""><a href="images/coil-winder-machine.jpeg" target="_blank" rel="noopener" aria-label="Open image: Coil winding machine and control panel"><img src="images/coil-winder-machine.jpeg" alt="Coil winding machine and control panel" loading="lazy" decoding="async"></a><figcaption><span>01</span>Coil winding machine and control panel</figcaption></figure><figure class=""><a href="images/coil-winder-cad.png" target="_blank" rel="noopener" aria-label="Open image: Mandrel and spindle fixture in CAD"><img src="images/coil-winder-cad.png" alt="Mandrel and spindle fixture in CAD" loading="lazy" decoding="async"></a><figcaption><span>02</span>Mandrel and spindle fixture in CAD</figcaption></figure></div>
+    </article></section>
+<section class="project-group" id="hyperloop" aria-labelledby="hyperloop-title"><h2 id="hyperloop-title">Hyperloop</h2><article class="project " id="no-diggity" aria-labelledby="no-diggity-title">
+      <div class="project-copy">
+        <p class="eyebrow project-meta">Penn Hyperloop · Lead Propulsion Engineer</p>
+        <h3 id="no-diggity-title">Tunnel boring machine propulsion</h3>
+        <p class="project-lead">Led the Fusion 360 design of an A36 steel launch structure for Penn Hyperloop’s No-Diggity V3 tunnel boring machine, then helped bring the design from structural calculations to a MIG-welded assembly.</p>
+        <ul class="details"><li>Rated for more than 2,500 N vertical and 5,000 N horizontal load; checked worst-case loading with FEA and hand calculations.</li><li>Evaluated 50+ actuator suppliers for a redesign targeting 150 kN thrust and over 1 m of stroke.</li><li>Now working on the next-generation machine’s propulsion structure, fluid systems, and integrated steering.</li></ul>
+      </div>
+      <div class="gallery"><figure class="photo"><a href="images/no-diggity-photo.png" target="_blank" rel="noopener" aria-label="Open image: Fabricated V3 launch structure"><img src="images/no-diggity-photo.png" alt="Fabricated V3 launch structure" loading="lazy" decoding="async"></a><figcaption><span>01</span>Fabricated V3 launch structure</figcaption></figure><figure class=""><a href="images/no-diggity-cad.png" target="_blank" rel="noopener" aria-label="Open image: V3 launch structure in CAD"><img src="images/no-diggity-cad.png" alt="V3 launch structure in CAD" loading="lazy" decoding="async"></a><figcaption><span>02</span>V3 launch structure in CAD</figcaption></figure></div>
+    </article></section>
+<section class="project-group" id="lab-work" aria-labelledby="lab-work-title"><h2 id="lab-work-title">Projects</h2><article class="project " id="wind-turbine" aria-labelledby="wind-turbine-title">
+      <div class="project-copy">
+        <p class="eyebrow project-meta">Penn Engineering Lab · November 2026</p>
+        <h3 id="wind-turbine-title">Vertical-axis wind turbine</h3>
+        <p class="project-lead">Designed and built a miniature vertical-axis wind turbine with a team for testing in an Aerolab EWT wind tunnel. The prototype used custom FDM-printed mounting flanges, slotted MDF profiles, dowels, and cardstock foils.</p>
+        <ul class="details"><li>Designed a recessed flange to seat the rotor base and fasten to the shaft collar.</li><li>Used wind-tunnel results to refine the design and inform a five-foot scale-up.</li></ul>
+      </div>
+      <div class="gallery"><figure class=""><a href="images/wind-turbine-built.webp" target="_blank" rel="noopener" aria-label="Open image: Assembled mini turbine with cardstock foils"><img src="images/wind-turbine-built.webp" alt="Assembled mini turbine with cardstock foils" loading="lazy" decoding="async"></a><figcaption>Assembled mini turbine with cardstock foils</figcaption></figure><figure class=""><a href="images/wind-turbine-cad.webp" target="_blank" rel="noopener" aria-label="Open image: Rotor assembly in CAD, without the foils"><img src="images/wind-turbine-cad.webp" alt="Rotor assembly in CAD, without the foils" loading="lazy" decoding="async"></a><figcaption>Rotor assembly in CAD, without the foils</figcaption></figure><figure class=""><a href="images/wind-turbine-flange.webp" target="_blank" rel="noopener" aria-label="Open image: Initial sketch of the custom mounting flange"><img src="images/wind-turbine-flange.webp" alt="Initial sketch of the custom mounting flange" loading="lazy" decoding="async"></a><figcaption>Initial sketch of the custom mounting flange</figcaption></figure></div>
+    </article><article class="project " id="water-tower" aria-labelledby="water-tower-title">
+      <div class="project-copy">
+        <p class="eyebrow project-meta">Penn Engineering Lab · October 2026</p>
+        <h3 id="water-tower-title">Water tower</h3>
+        <p class="project-lead">Helped design and build a lightweight tower that used a gravity-fed water jet to push a sliding block. The structure combined wood dowels, 3D-printed press-fit joints, and a laser-cut MDF platform.</p>
+        <ul class="details"><li>The team used dowel buckling tests to inform a full-tower FEA model and a Python model to choose tower height and nozzle diameter.</li><li>The completed tower stayed standing while pumping and discharging more than a gallon of water through a 6.25 mm printed nozzle.</li></ul>
+      </div>
+      <div class="gallery"><figure class=""><a href="images/water-tower-joint.webp" target="_blank" rel="noopener" aria-label="Open image: Six-prong intermediate press-fit joint"><img src="images/water-tower-joint.webp" alt="Six-prong intermediate press-fit joint" loading="lazy" decoding="async"></a><figcaption><span>01</span>Six-prong intermediate press-fit joint</figcaption></figure><figure class=""><a href="images/water-tower-end-joint.webp" target="_blank" rel="noopener" aria-label="Open image: Four-prong end joint with a flat support base"><img src="images/water-tower-end-joint.webp" alt="Four-prong end joint with a flat support base" loading="lazy" decoding="async"></a><figcaption><span>02</span>Four-prong end joint with a flat support base</figcaption></figure><figure class=""><a href="images/water-tower-cad.webp" target="_blank" rel="noopener" aria-label="Open image: Full tower assembly in SolidWorks"><img src="images/water-tower-cad.webp" alt="Full tower assembly in SolidWorks" loading="lazy" decoding="async"></a><figcaption><span>03</span>Full tower assembly in SolidWorks</figcaption></figure><figure class=""><a href="images/water-tower-fea.webp" target="_blank" rel="noopener" aria-label="Open image: Finite element analysis of the tower assembly"><img src="images/water-tower-fea.webp" alt="Finite element analysis of the tower assembly" loading="lazy" decoding="async"></a><figcaption><span>04</span>Finite element analysis of the tower assembly</figcaption></figure><figure class=""><a href="images/water-tower-built.webp" target="_blank" rel="noopener" aria-label="Open image: Tower during the performance demonstration"><img src="images/water-tower-built.webp" alt="Tower during the performance demonstration" loading="lazy" decoding="async"></a><figcaption><span>05</span>Tower during the performance demonstration</figcaption></figure></div>
+    </article><article class="project " id="ball-launcher" aria-labelledby="ball-launcher-title">
+      <div class="project-copy">
+        <p class="eyebrow project-meta">Engineering Lab</p>
+        <h3 id="ball-launcher-title">Styrofoam ball launcher</h3>
+        <p class="project-lead">Built an adjustable rubber-band-powered launcher and modeled its trajectory for different heights, launch distances, and ball masses.</p>
+        <ul class="details"><li>Modeled kinematics, energy losses, and drag, then calibrated the predictions against test data.</li></ul>
+      </div>
+      <div class="gallery"><figure class=""><a href="images/ball-launcher-photo.png" target="_blank" rel="noopener" aria-label="Open image: Adjustable launcher prototype"><img src="images/ball-launcher-photo.png" alt="Adjustable launcher prototype" loading="lazy" decoding="async"></a><figcaption><span>01</span>Adjustable launcher prototype</figcaption></figure><figure class=""><a href="images/ball-launcher-plot.png" target="_blank" rel="noopener" aria-label="Open image: Predicted trajectories"><img src="images/ball-launcher-plot.png" alt="Predicted trajectories" loading="lazy" decoding="async"></a><figcaption><span>02</span>Predicted trajectories</figcaption></figure></div>
+    </article><article class="project " id="lighthouse" aria-labelledby="lighthouse-title">
+      <div class="project-copy">
+        <p class="eyebrow project-meta">Coursework</p>
+        <h3 id="lighthouse-title">Lighthouse lamp</h3>
+        <p class="project-lead">Prototyped a laser-cut lighthouse lamp whose parts align with interlocking grooves, without glue or permanent fasteners.</p>
+        <ul class="details"><li>Built a tilt-switch circuit with a CR2032 battery and a 10 mm LED.</li></ul>
+      </div>
+      <div class="gallery"><figure class=""><a href="images/lighthouse-assembled.png" target="_blank" rel="noopener" aria-label="Open image: Assembled lighthouse lamp"><img src="images/lighthouse-assembled.png" alt="Assembled lighthouse lamp" loading="lazy" decoding="async"></a><figcaption><span>01</span>Assembled lighthouse lamp</figcaption></figure><figure class=""><a href="images/lighthouse-exploded.png" target="_blank" rel="noopener" aria-label="Open image: Exploded assembly view"><img src="images/lighthouse-exploded.png" alt="Exploded assembly view" loading="lazy" decoding="async"></a><figcaption><span>02</span>Exploded assembly view</figcaption></figure></div>
+    </article><article class="project " id="toy" aria-labelledby="toy-title">
+      <div class="project-copy">
+        <p class="eyebrow project-meta">Coursework</p>
+        <h3 id="toy-title">Toy reverse engineering</h3>
+        <p class="project-lead">Measured and reverse-engineered a spinning toy into a dimensioned CAD assembly.</p>
+        <ul class="details"><li>Checked part alignment and produced exploded views and technical drawings.</li></ul>
+      </div>
+      <div class="gallery"><figure class=""><a href="images/toy-real.png" target="_blank" rel="noopener" aria-label="Open image: Original toy used for measurements"><img src="images/toy-real.png" alt="Original toy used for measurements" loading="lazy" decoding="async"></a><figcaption><span>01</span>Original toy used for measurements</figcaption></figure><figure class=""><a href="images/toy-cad-exploded.png" target="_blank" rel="noopener" aria-label="Open image: Exploded CAD reconstruction"><img src="images/toy-cad-exploded.png" alt="Exploded CAD reconstruction" loading="lazy" decoding="async"></a><figcaption><span>02</span>Exploded CAD reconstruction</figcaption></figure></div>
+    </article><article class="project " id="plotting" aria-labelledby="plotting-title">
+      <div class="project-copy">
+        <p class="eyebrow project-meta">Engineering Lab</p>
+        <h3 id="plotting-title">Simulation and data visualization</h3>
+        <p class="project-lead">Wrote tools for materials and thermal data analysis, numerical integration of rigid-body dynamics, and real-time visualization.</p>
+        <ul class="details"><li>Used higher-order ODE integration to drive a multibody visualizer.</li></ul>
+      </div>
+      <div class="gallery"><figure class=""><a href="images/ode-visualization.png" target="_blank" rel="noopener" aria-label="Open image: Real-time rigid-body visualization"><img src="images/ode-visualization.png" alt="Real-time rigid-body visualization" loading="lazy" decoding="async"></a><figcaption><span>01</span>Real-time rigid-body visualization</figcaption></figure><figure class=""><a href="images/materials-plot.png" target="_blank" rel="noopener" aria-label="Open image: Stress–strain data visualization"><img src="images/materials-plot.png" alt="Stress–strain data visualization" loading="lazy" decoding="async"></a><figcaption><span>02</span>Stress–strain data visualization</figcaption></figure></div>
+    </article></section>
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div><p class="eyebrow">Contact</p><h2 id="contact-title">Get in touch</h2></div>
+    <div class="contact-links">
+      <a href="mailto:keenan6073@gmail.com">keenan6073@gmail.com</a>
+      <a href="tel:+19255288095">(925) 528-8095</a>
+      <a href="https://linkedin.com/in/keenan-heinz">LinkedIn ↗</a>
+    </div>
+  </section>
+  <footer class="site-footer"><a href="#top">Back to top ↑</a></footer>
+</main>
+</body>
+</html>
